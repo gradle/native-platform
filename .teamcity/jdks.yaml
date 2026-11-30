@@ -20,8 +20,8 @@ jdks:
     os: "linux"
     arch: "aarch64"
     vendor: "temurin"
-    version: "jdk8u512-b09"
-    sha256: "01263df22c4553f63146bbae807e70cd4628dd0d9ec7582f01cb2453f7c69aaa"
+    version: "jdk8u514-b01"
+    sha256: "41e3284f630ba8d3543e7f7395ae433406bedff926c23ce70a97373aa8930f92"
   - params:
       - "env.JAVA_HOME"
       - "env.JDK21"
@@ -35,8 +35,8 @@ jdks:
     os: "windows"
     arch: "amd64"
     vendor: "temurin"
-    version: "jdk8u512-b09"
-    sha256: "20f248ddd600f900cd9b235d50d54cdb27e7b750f140d381176a7612c53663cd"
+    version: "jdk8u514-b01"
+    sha256: "c26f8d03fdebd096851fd1affedf1bffea065073931caa898ea4af64d06e8a47"
   - params:
       - "env.JAVA_HOME"
       - "env.JDK21"
@@ -50,8 +50,8 @@ jdks:
     os: "macos"
     arch: "amd64"
     vendor: "temurin"
-    version: "jdk8u512-b09"
-    sha256: "314e8acc9dd87a63e13c05345fa4a78bda567b452f7e956c80abd4c629851eff"
+    version: "jdk8u514-b01"
+    sha256: "c365dded7ceab54c69de6834ba59ff9405c21731770bd929c19b82106e72c7fd"
   - params:
       - "env.JAVA_HOME"
       - "env.JDK21"
