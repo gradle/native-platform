@@ -55,6 +55,20 @@ class OsxMemoryTest extends NativePlatformSpec {
         memoryInfo.availablePhysicalMemory > MemoryTest.jmxAvailablePhysicalMemory
     }
 
+    def "reports kernel memory pressure level"() {
+        given:
+        def memory = getIntegration(OsxMemory)
+
+        expect:
+        // The level can change between the two reads, so only check that a known level is reported
+        memory.memoryInfo.memoryPressure != OsxMemoryPressure.UNKNOWN
+        OsxMemoryPressure.fromKernelLevel(kernelPressureLevelFromSysctlCommand()) != OsxMemoryPressure.UNKNOWN
+    }
+
+    private static int kernelPressureLevelFromSysctlCommand() {
+        Integer.parseInt("sysctl -n kern.memorystatus_vm_pressure_level".execute().text.trim())
+    }
+
     @Ignore
     def "indefinitely sample OSX memory info"() {
         given:
@@ -138,7 +152,8 @@ class OsxMemoryTest extends NativePlatformSpec {
                 externalCount,
                 speculativeCount,
                 totalMem,
-                availableMem)
+                availableMem,
+                kernelPressureLevelFromSysctlCommand())
         return info
     }
 

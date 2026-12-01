@@ -102,7 +102,7 @@ Java_net_rubygrapefruit_platform_internal_jni_PosixFileSystemFunctions_listFileS
 JNIEXPORT void JNICALL
 Java_net_rubygrapefruit_platform_internal_jni_OsxMemoryFunctions_getOsxMemoryInfo(JNIEnv* env, jclass type, jobject dest, jobject result) {
     jclass destClass = env->GetObjectClass(dest);
-    jmethodID mid = env->GetMethodID(destClass, "details", "(JJJJJJJJJ)V");
+    jmethodID mid = env->GetMethodID(destClass, "details", "(JJJJJJJJJI)V");
     if (mid == NULL) {
         mark_failed_with_message(env, "could not find method", result);
         return;
@@ -142,6 +142,13 @@ Java_net_rubygrapefruit_platform_internal_jni_OsxMemoryFunctions_getOsxMemoryInf
                                      - (int64_t) vm_stats.speculative_count)
         * (int64_t) page_size;
 
+    // A missing pressure level must not hide the rest of the memory info, so report 0 (unknown) instead of failing
+    int pressure_level = 0;
+    size_t pressure_level_len = sizeof(pressure_level);
+    if (sysctlbyname("kern.memorystatus_vm_pressure_level", &pressure_level, &pressure_level_len, NULL, 0) != 0) {
+        pressure_level = 0;
+    }
+
     // Feed Java with details
     env->CallVoidMethod(dest, mid,
         (jlong) page_size,
@@ -152,7 +159,8 @@ Java_net_rubygrapefruit_platform_internal_jni_OsxMemoryFunctions_getOsxMemoryInf
         (jlong) vm_stats.external_page_count,
         (jlong) vm_stats.speculative_count,
         (jlong) total_memory,
-        (jlong) available_memory);
+        (jlong) available_memory,
+        (jint) pressure_level);
 }
 
 #endif
