@@ -36,6 +36,7 @@ See [Prompter](native-platform/src/main/java/net/rubygrapefruit/platform/prompts
 * Query hostname.
 * Query total and available memory (OS X and Windows only).
 * Query system commit total and limit (Windows only).
+* Query system memory pressure level (OS X only).
 
 See [SystemInfo](native-platform/src/main/java/net/rubygrapefruit/platform/SystemInfo.java)
 
@@ -105,7 +106,7 @@ repositories {
 dependencies {
     compile "net.rubygrapefruit:native-platform:0.21"
 }
-```    
+```
 
 Some sample code to use the terminal:
 
@@ -129,6 +130,7 @@ Some sample code to use the terminal:
 ### 0.22 (unreleased)
 
 * Remove support for 32bit Linux & FreeBSD, as well as support for FreeBSD < 10.
+* Add `OsxMemoryInfo.getMemoryPressure()` for the kernel memory pressure level on macOS.
 * Implement `Memory` and add `WindowsMemory` for Windows.
 
 ### 0.21

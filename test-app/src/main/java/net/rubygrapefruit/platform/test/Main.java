@@ -32,6 +32,7 @@ import net.rubygrapefruit.platform.file.PosixFileInfo;
 import net.rubygrapefruit.platform.file.PosixFiles;
 import net.rubygrapefruit.platform.memory.Memory;
 import net.rubygrapefruit.platform.memory.MemoryInfo;
+import net.rubygrapefruit.platform.memory.OsxMemoryInfo;
 import net.rubygrapefruit.platform.memory.WindowsMemory;
 import net.rubygrapefruit.platform.memory.WindowsMemoryInfo;
 import net.rubygrapefruit.platform.prompts.Prompter;
@@ -345,6 +346,9 @@ public class Main {
             MemoryInfo memory = nativeIntegration.get(Memory.class).getMemoryInfo();
             System.out.println("* Available memory: " + memory.getAvailablePhysicalMemory());
             System.out.println("* Total memory: " + memory.getTotalPhysicalMemory());
+            if (memory instanceof OsxMemoryInfo) {
+                System.out.println("* macOS memory pressure: " + ((OsxMemoryInfo) memory).getMemoryPressure());
+            }
         } catch (NativeIntegrationUnavailableException e) {
             // ignore
         }

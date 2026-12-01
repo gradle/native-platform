@@ -17,6 +17,7 @@
 package net.rubygrapefruit.platform.internal;
 
 import net.rubygrapefruit.platform.memory.OsxMemoryInfo;
+import net.rubygrapefruit.platform.memory.OsxMemoryPressure;
 
 public class DefaultOsxMemoryInfo implements OsxMemoryInfo {
     private long pageSize;
@@ -29,6 +30,7 @@ public class DefaultOsxMemoryInfo implements OsxMemoryInfo {
 
     private long totalMem;
     private long availableMem;
+    private OsxMemoryPressure memoryPressure;
 
     public void details(long pageSize,
                         long freeCount,
@@ -38,7 +40,8 @@ public class DefaultOsxMemoryInfo implements OsxMemoryInfo {
                         long externalCount,
                         long speculativeCount,
                         long totalMem,
-                        long availableMem) {
+                        long availableMem,
+                        int memoryPressureLevel) {
         this.pageSize = pageSize;
         this.freeCount = freeCount;
         this.inactiveCount = inactiveCount;
@@ -48,6 +51,7 @@ public class DefaultOsxMemoryInfo implements OsxMemoryInfo {
         this.speculativeCount = speculativeCount;
         this.totalMem = totalMem;
         this.availableMem = availableMem;
+        this.memoryPressure = OsxMemoryPressure.fromKernelLevel(memoryPressureLevel);
     }
 
     public long getPageSize() {
@@ -84,5 +88,9 @@ public class DefaultOsxMemoryInfo implements OsxMemoryInfo {
 
     public long getAvailablePhysicalMemory() {
         return availableMem;
+    }
+
+    public OsxMemoryPressure getMemoryPressure() {
+        return memoryPressure;
     }
 }

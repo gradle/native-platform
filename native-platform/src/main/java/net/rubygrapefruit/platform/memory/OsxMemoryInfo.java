@@ -48,6 +48,13 @@ public interface OsxMemoryInfo extends MemoryInfo {
 
     /**
      * Calculated.
+     *
+     * <p>
+     * This counts inactive pages as available, so it stays high while the system compresses and swaps
+     * memory. Use {@link #getMemoryPressure()} to detect memory pressure.
+     * </p>
      */
     long getAvailablePhysicalMemory();
+
+    OsxMemoryPressure getMemoryPressure();
 }
